@@ -6,6 +6,10 @@
     "dev:web": "pnpm --filter web dev",
     "build:web": "pnpm --filter web build",
     "lint": "pnpm -r lint",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "format:check": "pnpm -r format:check"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }
