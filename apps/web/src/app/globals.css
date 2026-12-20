@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+/*
+ * Tokens de Della Shop. Los nombres dicen para qué se usa cada color;
+ * los valores vienen de la marca (docs/03-requerimientos.md, sección 7).
+ * No hay modo oscuro en esta versión.
+ */
+@theme {
+  --color-surface: #ffffff;
+  --color-surface-soft: #fdf1f7;
+  --color-surface-tint: #f5d4e6;
+  --color-star: #e994ba;
+  --color-star-line: #bf4a7e;
+  --color-brand: #a83a6a;
+  --color-on-brand: #ffffff;
+  --color-ink: #3d0f27;
+  --color-ink-soft: #7a4a61;
+  --color-whatsapp: #17663f;
+
+  --font-display: var(--font-shrikhand);
+  --font-sans: var(--font-onest);
+
+  --animate-pop-in: pop-in 600ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.85) translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(0.8);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
