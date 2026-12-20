@@ -1,0 +1,52 @@
+# Verifica cada pull request y cada cambio en main antes de unirlo.
+# Si un paso falla, GitHub marca el PR en rojo y muestra cuál fue.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Si llega un commit nuevo al mismo PR, se cancela la verificación anterior.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  verificar:
+    name: Verificar código
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v5
+
+      - name: Instalar pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Instalar Node
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Revisar formato
+        run: pnpm format:check
+
+      - name: Revisar reglas de código
+        run: pnpm lint
+
+      - name: Revisar tipos
+        run: pnpm typecheck
+
+      - name: Compilar la tienda
+        run: pnpm build:web
