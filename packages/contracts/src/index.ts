@@ -33,8 +33,32 @@ export type ProductSummary = {
   price: Cop
   salePrice: Cop | null
   isAvailable: boolean
+  /** Si tiene tonos o colores, hay que escoger uno antes de agregarlo al carrito. */
+  hasVariants: boolean
   category: Pick<Category, 'name' | 'slug'>
   brand: Pick<Brand, 'name' | 'slug'> | null
+}
+
+export type ProductDetail = ProductSummary & {
+  description: string
+  imageUrls: string[]
+  variants: ProductVariant[]
+}
+
+export type CatalogSort = 'recientes' | 'precio-menor' | 'precio-mayor'
+
+export type CatalogQuery = {
+  categorySlug: string | null
+  search: string
+  sort: CatalogSort
+  page: number
+}
+
+export type CatalogPage = {
+  products: ProductSummary[]
+  total: number
+  page: number
+  pageCount: number
 }
 
 export type ShippingZone = {

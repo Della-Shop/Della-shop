@@ -13,7 +13,11 @@ const onest = Onest({
   subsets: ['latin'],
 })
 
+// Dirección pública de la tienda, para que los enlaces compartidos muestren la foto correcta.
+const SITE_URL = process.env.SITE_URL ?? 'http://localhost:3000'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Della Shop | Maquillaje, accesorios y bolsos',
     template: '%s | Della Shop',
@@ -28,7 +32,11 @@ export const viewport: Viewport = {
 
 const RootLayout = ({ children }: LayoutProps<'/'>) => {
   return (
-    <html lang="es-CO" className={`${shrikhand.variable} ${onest.variable}`}>
+    <html
+      lang="es-CO"
+      data-scroll-behavior="smooth"
+      className={`${shrikhand.variable} ${onest.variable}`}
+    >
       <body className="flex min-h-dvh flex-col">{children}</body>
     </html>
   )

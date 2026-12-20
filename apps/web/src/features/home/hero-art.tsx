@@ -76,7 +76,8 @@ export const HeroArt: FC<HeroArtProps> = ({ highlightedProducts }) => {
         alt=""
         fill
         unoptimized
-        priority
+        loading="eager"
+        fetchPriority="high"
         className="motion-safe:animate-pop-in"
       />
       {ART_PIECES.map((piece, index) => (
@@ -87,7 +88,7 @@ export const HeroArt: FC<HeroArtProps> = ({ highlightedProducts }) => {
           width={200}
           height={200}
           unoptimized
-          priority
+          loading="eager"
           className="motion-safe:animate-pop-in absolute h-auto"
           style={{
             ...placement(piece.left, piece.top, piece.width),
