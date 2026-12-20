@@ -1,0 +1,98 @@
+import type { FC, ReactNode } from 'react'
+
+type IconProps = {
+  className?: string
+}
+
+type BaseIconProps = IconProps & {
+  children: ReactNode
+}
+
+const BaseIcon: FC<BaseIconProps> = ({ className, children }) => {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className ?? 'size-6'}
+    >
+      {children}
+    </svg>
+  )
+}
+
+export const SearchIcon: FC<IconProps> = ({ className }) => {
+  return (
+    <BaseIcon className={className}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-4-4" />
+    </BaseIcon>
+  )
+}
+
+export const BagIcon: FC<IconProps> = ({ className }) => {
+  return (
+    <BaseIcon className={className}>
+      <path d="M5 8h14l1 12H4L5 8Z" />
+      <path d="M9 10V7a3 3 0 0 1 6 0v3" />
+    </BaseIcon>
+  )
+}
+
+export const HomeIcon: FC<IconProps> = ({ className }) => {
+  return (
+    <BaseIcon className={className}>
+      <path d="m4 11 8-7 8 7v9h-5v-6H9v6H4z" />
+    </BaseIcon>
+  )
+}
+
+export const GridIcon: FC<IconProps> = ({ className }) => {
+  return (
+    <BaseIcon className={className}>
+      <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+      <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+      <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+      <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
+    </BaseIcon>
+  )
+}
+
+export const ChatIcon: FC<IconProps> = ({ className }) => {
+  return (
+    <BaseIcon className={className}>
+      <path d="M4 20l1.3-4A8 8 0 1 1 8.5 19L4 20Z" />
+      <path d="M9 9.5c0 3 2.5 5.5 5.5 5.5" />
+    </BaseIcon>
+  )
+}
+
+export const PlusIcon: FC<IconProps> = ({ className }) => {
+  return (
+    <BaseIcon className={className}>
+      <path d="M12 5v14M5 12h14" />
+    </BaseIcon>
+  )
+}
+
+export const CheckIcon: FC<IconProps> = ({ className }) => {
+  return (
+    <BaseIcon className={className}>
+      <path d="m5 12 5 5 9-10" />
+    </BaseIcon>
+  )
+}
+
+export const TruckIcon: FC<IconProps> = ({ className }) => {
+  return (
+    <BaseIcon className={className}>
+      <path d="M3 6h11v10H3zM14 10h4l3 3v3h-7" />
+      <circle cx="7.5" cy="18" r="2" />
+      <circle cx="17" cy="18" r="2" />
+    </BaseIcon>
+  )
+}
