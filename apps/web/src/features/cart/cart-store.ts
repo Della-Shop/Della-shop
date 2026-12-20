@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
+import { MAX_QUANTITY, MIN_QUANTITY } from './cart-limits'
 
 export type CartLine = {
   productId: string
@@ -10,12 +11,17 @@ export type CartLine = {
 type CartState = {
   lines: CartLine[]
   addItem: (productId: string, variantId?: string | null) => void
+  setQuantity: (productId: string, variantId: string | null, quantity: number) => void
+  removeItem: (productId: string, variantId: string | null) => void
+  clear: () => void
 }
-
-const MAX_QUANTITY = 20
 
 const isSameLine = (line: CartLine, productId: string, variantId: string | null) => {
   return line.productId === productId && line.variantId === variantId
+}
+
+const clampQuantity = (quantity: number) => {
+  return Math.min(Math.max(quantity, MIN_QUANTITY), MAX_QUANTITY)
 }
 
 const addToLines = (lines: CartLine[], productId: string, variantId: string | null) => {
@@ -27,7 +33,7 @@ const addToLines = (lines: CartLine[], productId: string, variantId: string | nu
     if (line !== existing) {
       return line
     }
-    return { ...line, quantity: Math.min(line.quantity + 1, MAX_QUANTITY) }
+    return { ...line, quantity: clampQuantity(line.quantity + 1) }
   })
 }
 
@@ -37,6 +43,23 @@ export const useCartStore = create<CartState>()(
       lines: [],
       addItem: (productId, variantId = null) => {
         set((state) => ({ lines: addToLines(state.lines, productId, variantId) }))
+      },
+      setQuantity: (productId, variantId, quantity) => {
+        set((state) => ({
+          lines: state.lines.map((line) =>
+            isSameLine(line, productId, variantId)
+              ? { ...line, quantity: clampQuantity(quantity) }
+              : line,
+          ),
+        }))
+      },
+      removeItem: (productId, variantId) => {
+        set((state) => ({
+          lines: state.lines.filter((line) => !isSameLine(line, productId, variantId)),
+        }))
+      },
+      clear: () => {
+        set({ lines: [] })
       },
     }),
     { name: 'della-carrito', storage: createJSONStorage(() => localStorage), skipHydration: true },
