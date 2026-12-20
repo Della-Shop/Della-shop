@@ -47,6 +47,15 @@
   }
 }
 
+/* Filas que se desplazan de lado (filtros en celular) sin mostrar la barra. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
