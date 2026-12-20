@@ -76,3 +76,51 @@ export type StoreSettings = {
   socialHandle: string
   featuredProductId: string | null
 }
+
+/** Producto como lo necesita el carrito: precios y tonos actuales para pintar cada línea. */
+export type CartProduct = Pick<
+  ProductDetail,
+  'id' | 'slug' | 'name' | 'imageUrl' | 'price' | 'salePrice' | 'isAvailable' | 'variants'
+>
+
+export type PaymentMethod = 'NEQUI' | 'CASH_ON_DELIVERY'
+
+export type OrderItemInput = {
+  productId: string
+  variantId: string | null
+  quantity: number
+}
+
+/** Cuerpo de `POST /orders` (docs/04-modelo-datos-y-api.md). */
+export type CreateOrderRequest = {
+  customerName: string
+  city: string
+  shippingZoneId: string
+  paymentMethod: PaymentMethod
+  dataConsent: boolean
+  /** Total que vio el cliente. Si no coincide con el del servidor, responde PRICE_CHANGED. */
+  expectedTotal: Cop
+  items: OrderItemInput[]
+}
+
+export type CreateOrderResponse = {
+  /** Número del pedido, como `DS-0001`. Es null si no se pudo guardar (plan de respaldo). */
+  number: string | null
+  subtotal: Cop
+  shippingPrice: Cop
+  total: Cop
+  whatsappUrl: string
+}
+
+export type ApiErrorCode =
+  | 'VALIDATION_ERROR'
+  | 'NOT_FOUND'
+  | 'PRODUCT_UNAVAILABLE'
+  | 'PRICE_CHANGED'
+  | 'PAYMENT_NOT_ALLOWED'
+  | 'TOO_MANY_REQUESTS'
+
+export type ApiError = {
+  code: ApiErrorCode
+  message: string
+}

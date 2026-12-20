@@ -96,3 +96,28 @@ export const TruckIcon: FC<IconProps> = ({ className }) => {
     </BaseIcon>
   )
 }
+
+export const MinusIcon: FC<IconProps> = ({ className }) => {
+  return (
+    <BaseIcon className={className}>
+      <path d="M5 12h14" />
+    </BaseIcon>
+  )
+}
+
+export const TrashIcon: FC<IconProps> = ({ className }) => {
+  return (
+    <BaseIcon className={className}>
+      <path d="M4 7h16M10 11v6M14 11v6" />
+      <path d="M6 7l1 13h10l1-13M9 7V4h6v3" />
+    </BaseIcon>
+  )
+}
+
+export const ChevronLeftIcon: FC<IconProps> = ({ className }) => {
+  return (
+    <BaseIcon className={className}>
+      <path d="m15 5-7 7 7 7" />
+    </BaseIcon>
+  )
+}
