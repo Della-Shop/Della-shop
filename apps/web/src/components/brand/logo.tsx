@@ -16,7 +16,14 @@ export const Logo: FC<LogoProps> = ({ tone = 'brand', className }) => {
       aria-label="Della Shop, ir al inicio"
       className={cn('inline-flex items-center gap-1.5', className)}
     >
-      <Image src="/marca/estrella-color.svg" alt="" width={40} height={40} unoptimized priority />
+      <Image
+        src="/marca/estrella-color.svg"
+        alt=""
+        width={40}
+        height={40}
+        unoptimized
+        loading="eager"
+      />
       <span
         className={cn(
           'font-display text-3xl leading-none',

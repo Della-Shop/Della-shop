@@ -7,10 +7,21 @@ type StarFrameProps = {
   alt: string
   className?: string
   sizes?: string
+  /** Para la foto principal de la página: se descarga de inmediato y antes que las demás. */
+  isPriority?: boolean
 }
 
-/** Foto del producto sobre una estrella blanca, el marco de todas las fotos de la tienda. */
-export const StarFrame: FC<StarFrameProps> = ({ imageUrl, alt, className, sizes }) => {
+/**
+ * Foto del producto sobre una estrella blanca, el marco de todas las fotos de la tienda.
+ * La estrella es el mismo archivo pequeño en todas las tarjetas: se carga de una vez.
+ */
+export const StarFrame: FC<StarFrameProps> = ({
+  imageUrl,
+  alt,
+  className,
+  sizes,
+  isPriority = false,
+}) => {
   return (
     <div className={cn('bg-surface-tint relative overflow-hidden', className)}>
       <Image
@@ -18,6 +29,7 @@ export const StarFrame: FC<StarFrameProps> = ({ imageUrl, alt, className, sizes 
         alt=""
         fill
         unoptimized
+        loading="eager"
         className="scale-110 object-contain"
       />
       <Image
@@ -26,6 +38,8 @@ export const StarFrame: FC<StarFrameProps> = ({ imageUrl, alt, className, sizes 
         fill
         sizes={sizes}
         unoptimized
+        loading={isPriority ? 'eager' : 'lazy'}
+        fetchPriority={isPriority ? 'high' : 'auto'}
         className="object-contain p-[22%]"
       />
     </div>
