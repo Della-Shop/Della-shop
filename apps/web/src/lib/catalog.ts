@@ -1,5 +1,11 @@
 import { cacheLife } from 'next/cache'
-import type { CatalogPage, CatalogQuery, ProductDetail, ProductSummary } from '@della/contracts'
+import type {
+  CartProduct,
+  CatalogPage,
+  CatalogQuery,
+  ProductDetail,
+  ProductSummary,
+} from '@della/contracts'
 import {
   mockCategories,
   mockProducts,
@@ -75,6 +81,19 @@ export const getNewArrivals = async () => {
   return mockProducts.slice(0, NEW_ARRIVALS_LIMIT).map(toSummary)
 }
 
+const toCartProduct = (product: ProductDetail): CartProduct => {
+  return {
+    id: product.id,
+    slug: product.slug,
+    name: product.name,
+    imageUrl: product.imageUrl,
+    price: product.price,
+    salePrice: product.salePrice,
+    isAvailable: product.isAvailable,
+    variants: product.variants,
+  }
+}
+
 export const getCatalogPage = async (query: CatalogQuery): Promise<CatalogPage> => {
   'use cache'
   cacheLife('hours')
@@ -133,4 +152,11 @@ export const getShippingZones = async () => {
   'use cache'
   cacheLife('hours')
   return mockShippingZones
+}
+
+/** Productos del carrito con su precio y disponibilidad actuales. Los que ya no existen no vuelven. */
+export const getCartProducts = async (productIds: string[]) => {
+  'use cache'
+  cacheLife('minutes')
+  return mockProducts.filter((product) => productIds.includes(product.id)).map(toCartProduct)
 }
