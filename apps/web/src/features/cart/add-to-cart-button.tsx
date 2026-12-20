@@ -1,8 +1,10 @@
 'use client'
 
-import { useEffect, useState, type FC } from 'react'
+import type { FC } from 'react'
 import { CheckIcon, PlusIcon } from '@/components/ui/icons'
+import { useTemporaryFlag } from '@/hooks/use-temporary-flag'
 import { cn } from '@/lib/cn'
+import { CONFIRMATION_MS } from './cart-feedback'
 import { useCartStore } from './cart-store'
 
 type AddToCartButtonProps = {
@@ -11,27 +13,17 @@ type AddToCartButtonProps = {
   className?: string
 }
 
-const CONFIRMATION_MS = 1600
-
 export const AddToCartButton: FC<AddToCartButtonProps> = ({
   productId,
   productName,
   className,
 }) => {
   const addItem = useCartStore((state) => state.addItem)
-  const [justAdded, setJustAdded] = useState(false)
-
-  useEffect(() => {
-    if (!justAdded) {
-      return
-    }
-    const timer = setTimeout(() => setJustAdded(false), CONFIRMATION_MS)
-    return () => clearTimeout(timer)
-  }, [justAdded])
+  const [justAdded, showAdded] = useTemporaryFlag(CONFIRMATION_MS)
 
   const handleClick = () => {
     addItem(productId)
-    setJustAdded(true)
+    showAdded()
   }
 
   return (
