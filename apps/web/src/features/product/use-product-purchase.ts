@@ -5,6 +5,7 @@ import type { ProductDetail } from '@della/contracts'
 import { CONFIRMATION_MS } from '@/features/cart/cart-feedback'
 import { useCartStore } from '@/features/cart/cart-store'
 import { useTemporaryFlag } from '@/hooks/use-temporary-flag'
+import { variantPricing } from '@/lib/pricing'
 
 type PurchasableProduct = Pick<
   ProductDetail,
@@ -26,9 +27,7 @@ export const useProductPurchase = (product: PurchasableProduct) => {
   const needsVariant = product.variants.length > 0
   const canAdd = product.isAvailable && (!needsVariant || selectedVariant?.isAvailable === true)
 
-  // Un tono con precio propio reemplaza el precio del producto, y entonces no aplica la oferta.
-  const price = selectedVariant?.price ?? product.price
-  const salePrice = selectedVariant?.price ? null : product.salePrice
+  const { price, salePrice } = variantPricing(product, selectedVariant)
 
   const addToCart = () => {
     if (!canAdd) {
