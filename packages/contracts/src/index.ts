@@ -112,6 +112,21 @@ export type CreateOrderResponse = {
   whatsappUrl: string
 }
 
+/** Cuerpo de `POST /admin/products` y `PATCH /admin/products/:id`. El slug lo pone el servidor. */
+export type SaveProductRequest = {
+  name: string
+  categoryId: string
+  /** Si la marca no existe, se crea. */
+  brandName: string | null
+  price: Cop
+  salePrice: Cop | null
+  description: string
+  isAvailable: boolean
+  /** La primera es la principal. */
+  imageUrls: string[]
+  variants: ProductVariant[]
+}
+
 export type ApiErrorCode =
   | 'VALIDATION_ERROR'
   | 'NOT_FOUND'
