@@ -1,21 +1,11 @@
 'use client'
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { useMemo, useState } from 'react'
 import type { ProductSummary } from '@della/contracts'
 import { normalizeText } from '@/lib/normalize-text'
 import { useAvailabilityStore } from './availability-store'
-
-const subscribeToHydration = (onChange: () => void) => {
-  return useAvailabilityStore.persist.onFinishHydration(onChange)
-}
-
-const getIsReady = () => {
-  return useAvailabilityStore.persist.hasHydrated()
-}
-
-const getServerIsReady = () => {
-  return false
-}
+import { useProductStore } from './product-store'
+import { usePanelStorage } from './use-panel-storage'
 
 const matchesSearch = (product: ProductSummary, search: string) => {
   const haystack = normalizeText(
@@ -24,28 +14,31 @@ const matchesSearch = (product: ProductSummary, search: string) => {
   return haystack.includes(search)
 }
 
-/** Lista del panel: aplica la búsqueda y los cambios de disponibilidad. */
+/** Pone primero los productos nuevos y cambia los editados por su versión guardada. */
+const mergeProducts = (products: ProductSummary[], savedProducts: ProductSummary[]) => {
+  const savedById = new Map(savedProducts.map((product) => [product.id, product]))
+  const knownIds = new Set(products.map((product) => product.id))
+  const newProducts = savedProducts.filter((product) => !knownIds.has(product.id))
+  return [...newProducts, ...products.map((product) => savedById.get(product.id) ?? product)]
+}
+
+/** Lista del panel: aplica la búsqueda, los productos guardados y los cambios de disponibilidad. */
 export const useAdminProducts = (products: ProductSummary[]) => {
   const [search, setSearch] = useState('')
+  const isReady = usePanelStorage()
+  const savedProducts = useProductStore((state) => state.savedProducts)
   const changes = useAvailabilityStore((state) => state.changes)
   const setAvailability = useAvailabilityStore((state) => state.setAvailability)
-  const isReady = useSyncExternalStore(subscribeToHydration, getIsReady, getServerIsReady)
-
-  useEffect(() => {
-    if (!useAvailabilityStore.persist.hasHydrated()) {
-      void useAvailabilityStore.persist.rehydrate()
-    }
-  }, [])
 
   const visibleProducts = useMemo(() => {
     const normalizedSearch = normalizeText(search)
-    return products
+    return mergeProducts(products, savedProducts)
       .filter((product) => matchesSearch(product, normalizedSearch))
       .map((product) => ({
         ...product,
         isAvailable: changes[product.id] ?? product.isAvailable,
       }))
-  }, [products, search, changes])
+  }, [products, savedProducts, search, changes])
 
   return { search, setSearch, visibleProducts, setAvailability, isReady }
 }
