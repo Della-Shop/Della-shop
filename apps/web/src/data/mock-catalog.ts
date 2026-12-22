@@ -248,14 +248,6 @@ export const mockShippingZones: ShippingZone[] = [
     allowsCashOnDelivery: true,
   },
   {
-    // Ya no es gratis. Tarifa por confirmar: mientras tanto usa la regional.
-    id: 'zona-villagarzon',
-    name: 'Villagarzón',
-    description: 'Domicilio',
-    price: 11000,
-    allowsCashOnDelivery: true,
-  },
-  {
     id: 'zona-regional',
     name: 'Regional',
     description: 'Interrapidísimo, 2 a 5 días hábiles',
