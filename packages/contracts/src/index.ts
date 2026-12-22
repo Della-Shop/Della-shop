@@ -21,6 +21,8 @@ export type ProductVariant = {
   id: string
   name: string
   colorHex: string | null
+  /** Foto propia del tono. Si es null, se muestra la principal del producto. */
+  imageUrl: string | null
   price: Cop | null
   isAvailable: boolean
 }
@@ -125,6 +127,11 @@ export type SaveProductRequest = {
   /** La primera es la principal. */
   imageUrls: string[]
   variants: ProductVariant[]
+}
+
+/** Cuerpo de `POST /admin/categories`. El slug lo pone el servidor. */
+export type SaveCategoryRequest = {
+  name: string
 }
 
 export type ApiErrorCode =
