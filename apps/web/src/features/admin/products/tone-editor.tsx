@@ -9,6 +9,7 @@ import {
   parsePrice,
   type ToneValues,
 } from './product-form-values'
+import { TonePhoto } from './tone-photo'
 
 const DEFAULT_TONE_COLOR = '#e994ba'
 
@@ -16,12 +17,12 @@ type ToneEditorProps = {
   tone: ToneValues
   /** Marca los campos con problemas después de intentar guardar. */
   showProblems: boolean
-  onChange: (tone: ToneValues) => void
+  onChange: (changes: Partial<ToneValues>) => void
   onRemove: (toneId: string) => void
   onClose: () => void
 }
 
-/** Datos de un tono: nombre, color, precio propio y disponibilidad. */
+/** Datos de un tono: nombre, color, foto, precio propio y disponibilidad. */
 export const ToneEditor: FC<ToneEditorProps> = ({
   tone,
   showProblems,
@@ -33,16 +34,16 @@ export const ToneEditor: FC<ToneEditorProps> = ({
   const isPriceInvalid = showProblems && parsePrice(tone.price) === 0
 
   const handleNameChange = (event: ChangeEvent<HTMLInputElement>) => {
-    onChange({ ...tone, name: event.target.value })
+    onChange({ name: event.target.value })
   }
   const handleColorChange = (event: ChangeEvent<HTMLInputElement>) => {
-    onChange({ ...tone, colorHex: event.target.value })
+    onChange({ colorHex: event.target.value })
   }
   const handlePriceChange = (event: ChangeEvent<HTMLInputElement>) => {
-    onChange({ ...tone, price: formatPriceInput(event.target.value) })
+    onChange({ price: formatPriceInput(event.target.value) })
   }
   const handleAvailabilityChange = (isAvailable: boolean) => {
-    onChange({ ...tone, isAvailable })
+    onChange({ isAvailable })
   }
 
   return (
@@ -71,6 +72,7 @@ export const ToneEditor: FC<ToneEditorProps> = ({
           />
         </label>
       </div>
+      <TonePhoto imageUrl={tone.imageUrl} onChange={(imageUrl) => onChange({ imageUrl })} />
       <FormField id="tono-precio" label="Precio de este tono">
         <input
           id="tono-precio"
@@ -118,6 +120,7 @@ export const createTone = (): ToneValues => {
     id: createLocalId('v'),
     name: '',
     colorHex: DEFAULT_TONE_COLOR,
+    imageUrl: null,
     price: '',
     isAvailable: true,
   }

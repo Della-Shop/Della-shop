@@ -1,3 +1,5 @@
+/** Formatos que se pueden escoger, para el atributo accept. */
+export const PHOTO_TYPES = 'image/jpeg,image/png,image/webp'
 const MAX_PHOTO_SIDE = 800
 const PHOTO_QUALITY = 0.8
 

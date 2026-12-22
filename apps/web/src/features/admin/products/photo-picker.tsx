@@ -5,6 +5,7 @@ import { CameraIcon, CloseIcon } from '@/components/ui/icons'
 import { StarFrame } from '@/features/catalog/star-frame'
 import { FieldError, fieldErrorProps } from './form-field'
 import { MAX_PHOTOS } from './product-form-values'
+import { PHOTO_TYPES } from './resize-photo'
 import { usePhotoUpload } from './use-photo-upload'
 
 const PHOTOS_FIELD_ID = 'fotos'
@@ -64,7 +65,11 @@ export const PhotoPicker: FC<PhotoPickerProps> = ({
   onRemove,
   onMakeMain,
 }) => {
-  const { addFiles, isPreparing, problem } = usePhotoUpload({ photoCount: photos.length, onAdd })
+  const { addFiles, isPreparing, problem } = usePhotoUpload({
+    photoCount: photos.length,
+    maxPhotos: MAX_PHOTOS,
+    onAdd,
+  })
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files ?? [])
@@ -101,7 +106,7 @@ export const PhotoPicker: FC<PhotoPickerProps> = ({
               <input
                 id={PHOTOS_FIELD_ID}
                 type="file"
-                accept="image/jpeg,image/png,image/webp"
+                accept={PHOTO_TYPES}
                 multiple
                 disabled={isPreparing}
                 aria-label="Agregar fotos"

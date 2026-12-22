@@ -42,24 +42,21 @@ type ToneListProps = {
   openToneId: string | null
   error: string | undefined
   onOpen: (toneId: string | null) => void
-  onChange: (tones: ToneValues[]) => void
+  onAdd: (tone: ToneValues) => void
+  onToneChange: (toneId: string, changes: Partial<ToneValues>) => void
+  onRemove: (toneId: string) => void
 }
 
-export const ToneList: FC<ToneListProps> = ({ tones, openToneId, error, onOpen, onChange }) => {
+export const ToneList: FC<ToneListProps> = ({
+  tones,
+  openToneId,
+  error,
+  onOpen,
+  onAdd,
+  onToneChange,
+  onRemove,
+}) => {
   const openTone = tones.find((tone) => tone.id === openToneId)
-
-  const handleAdd = () => {
-    const tone = createTone()
-    onChange([...tones, tone])
-    onOpen(tone.id)
-  }
-  const handleToneChange = (changed: ToneValues) => {
-    onChange(tones.map((tone) => (tone.id === changed.id ? changed : tone)))
-  }
-  const handleRemove = (toneId: string) => {
-    onChange(tones.filter((tone) => tone.id !== toneId))
-    onOpen(null)
-  }
 
   return (
     <fieldset className="flex min-w-0 flex-col gap-3">
@@ -83,15 +80,15 @@ export const ToneList: FC<ToneListProps> = ({ tones, openToneId, error, onOpen, 
           key={openTone.id}
           tone={openTone}
           showProblems={Boolean(error)}
-          onChange={handleToneChange}
-          onRemove={handleRemove}
+          onChange={(changes) => onToneChange(openTone.id, changes)}
+          onRemove={onRemove}
           onClose={() => onOpen(null)}
         />
       )}
       <FieldError fieldId={TONES_FIELD_ID} message={error} />
       <button
         type="button"
-        onClick={handleAdd}
+        onClick={() => onAdd(createTone())}
         className="text-brand flex h-11 cursor-pointer items-center gap-1.5 self-start font-semibold"
       >
         <PlusIcon className="size-4.5" />

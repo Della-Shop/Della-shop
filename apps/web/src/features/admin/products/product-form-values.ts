@@ -11,6 +11,7 @@ export type ToneValues = {
   id: string
   name: string
   colorHex: string | null
+  imageUrl: string | null
   price: string
   isAvailable: boolean
 }
