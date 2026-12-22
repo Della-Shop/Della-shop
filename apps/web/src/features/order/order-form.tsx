@@ -26,7 +26,7 @@ const cashOnDeliveryAreas = (zones: ShippingZone[]) => {
   return zones
     .filter((zone) => zone.allowsCashOnDelivery)
     .map((zone) => zone.name)
-    .join(', ')
+    .join(' y ')
 }
 
 type OrderFormProps = {
