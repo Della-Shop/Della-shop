@@ -3,10 +3,14 @@ export const routes = {
   catalog: '/catalogo',
   cart: '/carrito',
   order: '/pedido',
+  shipping: '/envios-y-pagos',
+  returns: '/cambios',
+  faq: '/preguntas-frecuentes',
+  contact: '/contacto',
   dataPolicy: '/tratamiento-de-datos',
+  about: '/sobre-nosotros',
   category: (slug: string) => `/catalogo?categoria=${slug}`,
   product: (slug: string) => `/producto/${slug}`,
-  page: (slug: string) => `/${slug}`,
 } as const
 
 /**

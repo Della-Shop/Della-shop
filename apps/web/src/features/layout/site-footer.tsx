@@ -4,6 +4,7 @@ import type { StoreSettings } from '@della/contracts'
 import { Logo } from '@/components/brand/logo'
 import { Container } from '@/components/ui/container'
 import { routes } from '@/lib/routes'
+import { helpNavLinks } from './nav-links'
 
 type FooterLink = {
   label: string
@@ -13,7 +14,7 @@ type FooterLink = {
 
 type FooterColumnProps = {
   title: string
-  links: FooterLink[]
+  links: readonly FooterLink[]
 }
 
 const FooterColumn: FC<FooterColumnProps> = ({ title, links }) => {
@@ -62,18 +63,10 @@ export const SiteFooter: FC<SiteFooterProps> = ({ settings }) => {
           title="Tienda"
           links={[
             { label: 'Catálogo', href: routes.catalog },
-            { label: 'Sobre nosotros', href: routes.page('sobre-nosotros') },
+            { label: 'Sobre nosotros', href: routes.about },
           ]}
         />
-        <FooterColumn
-          title="Ayuda"
-          links={[
-            { label: 'Envíos y pagos', href: '/#envios' },
-            { label: 'Cambios', href: routes.page('cambios') },
-            { label: 'Preguntas frecuentes', href: routes.page('preguntas-frecuentes') },
-            { label: 'Tratamiento de datos', href: routes.page('tratamiento-de-datos') },
-          ]}
-        />
+        <FooterColumn title="Ayuda" links={helpNavLinks} />
         <FooterColumn
           title="Síguenos"
           links={[
