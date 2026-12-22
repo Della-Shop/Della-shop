@@ -9,6 +9,8 @@ export const routes = {
   contact: '/contacto',
   dataPolicy: '/tratamiento-de-datos',
   about: '/sobre-nosotros',
+  admin: '/admin',
+  adminProducts: '/admin/productos',
   category: (slug: string) => `/catalogo?categoria=${slug}`,
   product: (slug: string) => `/producto/${slug}`,
 } as const
