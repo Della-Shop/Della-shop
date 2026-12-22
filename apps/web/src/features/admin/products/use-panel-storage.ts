@@ -2,9 +2,10 @@
 
 import { useEffect, useSyncExternalStore } from 'react'
 import { useAvailabilityStore } from './availability-store'
+import { useCategoryStore } from './category-store'
 import { useProductStore } from './product-store'
 
-const PANEL_STORES = [useAvailabilityStore, useProductStore]
+const PANEL_STORES = [useAvailabilityStore, useCategoryStore, useProductStore]
 
 const subscribeToHydration = (onChange: () => void) => {
   const unsubscribes = PANEL_STORES.map((store) => store.persist.onFinishHydration(onChange))
