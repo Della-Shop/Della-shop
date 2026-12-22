@@ -25,7 +25,7 @@ export const CartLineItem: FC<CartLineItemProps> = ({ line }) => {
     <li className="grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-4 gap-y-3">
       <Link href={routes.product(line.product.slug)} className="row-span-2" tabIndex={-1}>
         <StarFrame
-          imageUrl={line.product.imageUrl}
+          imageUrl={line.variant?.imageUrl ?? line.product.imageUrl}
           alt=""
           sizes="108px"
           className="size-27 rounded-3xl"

@@ -42,7 +42,12 @@ const defineProduct = (input: MockProductInput): ProductDetail => {
 }
 
 const tone = (id: string, name: string, colorHex: string, isAvailable = true) => {
-  return { id, name, colorHex, price: null, isAvailable }
+  return { id, name, colorHex, imageUrl: null, price: null, isAvailable }
+}
+
+const lipstickTone = (key: string, name: string, colorHex: string, isAvailable = true) => {
+  const imageUrl = `/ilustraciones/labial-${key}.svg`
+  return { ...tone(`v-labial-${key}`, name, colorHex, isAvailable), imageUrl }
 }
 
 export const mockProducts: ProductDetail[] = [
@@ -58,10 +63,10 @@ export const mockProducts: ProductDetail[] = [
     description:
       'Labial de acabado mate y larga duración. No reseca los labios y se desliza con una sola pasada.',
     variants: [
-      tone('v-labial-cereza', 'Rojo cereza', '#9b1b30'),
-      tone('v-labial-nude', 'Nude rosado', '#c98b84'),
-      tone('v-labial-vino', 'Vino', '#5e1a2e', false),
-      tone('v-labial-coral', 'Coral', '#e06a5a'),
+      lipstickTone('cereza', 'Rojo cereza', '#9b1b30'),
+      lipstickTone('nude', 'Nude rosado', '#c98b84'),
+      lipstickTone('vino', 'Vino', '#5e1a2e', false),
+      lipstickTone('coral', 'Coral', '#e06a5a'),
     ],
   }),
   defineProduct({

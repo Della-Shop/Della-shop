@@ -21,6 +21,8 @@ export type ProductVariant = {
   id: string
   name: string
   colorHex: string | null
+  /** Foto propia del tono. Si es null, se muestra la principal del producto. */
+  imageUrl: string | null
   price: Cop | null
   isAvailable: boolean
 }
@@ -110,6 +112,26 @@ export type CreateOrderResponse = {
   shippingPrice: Cop
   total: Cop
   whatsappUrl: string
+}
+
+/** Cuerpo de `POST /admin/products` y `PATCH /admin/products/:id`. El slug lo pone el servidor. */
+export type SaveProductRequest = {
+  name: string
+  categoryId: string
+  /** Si la marca no existe, se crea. */
+  brandName: string | null
+  price: Cop
+  salePrice: Cop | null
+  description: string
+  isAvailable: boolean
+  /** La primera es la principal. */
+  imageUrls: string[]
+  variants: ProductVariant[]
+}
+
+/** Cuerpo de `POST /admin/categories`. El slug lo pone el servidor. */
+export type SaveCategoryRequest = {
+  name: string
 }
 
 export type ApiErrorCode =

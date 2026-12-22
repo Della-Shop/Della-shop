@@ -137,3 +137,28 @@ export const ChevronLeftIcon: FC<IconProps> = ({ className }) => {
     </BaseIcon>
   )
 }
+
+export const EditIcon: FC<IconProps> = ({ className }) => {
+  return (
+    <BaseIcon className={className}>
+      <path d="m4 20 1-4L16 5l3 3L8 19z" />
+    </BaseIcon>
+  )
+}
+
+export const CameraIcon: FC<IconProps> = ({ className }) => {
+  return (
+    <BaseIcon className={className}>
+      <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+      <circle cx="12" cy="13" r="3.5" />
+    </BaseIcon>
+  )
+}
+
+export const CloseIcon: FC<IconProps> = ({ className }) => {
+  return (
+    <BaseIcon className={className}>
+      <path d="m6 6 12 12M18 6 6 18" />
+    </BaseIcon>
+  )
+}

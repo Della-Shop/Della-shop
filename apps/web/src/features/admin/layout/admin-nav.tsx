@@ -1,6 +1,6 @@
 'use client'
 
-import type { FC, ReactNode } from 'react'
+import { Suspense, type FC, type ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { BoxIcon, HomeIcon } from '@/components/ui/icons'
@@ -19,9 +19,12 @@ const ADMIN_LINKS: AdminLink[] = [
   { label: 'Ver tienda', href: routes.home, icon: <HomeIcon className="size-5.5" /> },
 ]
 
-/** Menú del panel: barra inferior en celular y columna lateral en computador. */
-export const AdminNav: FC = () => {
-  const pathname = usePathname()
+type AdminNavListProps = {
+  /** Vacía mientras no se conoce la dirección: ningún enlace queda marcado. */
+  pathname: string
+}
+
+const AdminNavList: FC<AdminNavListProps> = ({ pathname }) => {
   return (
     <nav aria-label="Panel de administración">
       <ul className="flex justify-around gap-2 md:flex-col md:justify-start">
@@ -45,5 +48,21 @@ export const AdminNav: FC = () => {
         })}
       </ul>
     </nav>
+  )
+}
+
+const CurrentAdminNav: FC = () => {
+  return <AdminNavList pathname={usePathname()} />
+}
+
+/**
+ * Menú del panel: barra inferior en celular y columna lateral en computador.
+ * En rutas con parámetros la dirección solo se conoce al abrir la página, por eso el Suspense.
+ */
+export const AdminNav: FC = () => {
+  return (
+    <Suspense fallback={<AdminNavList pathname="" />}>
+      <CurrentAdminNav />
+    </Suspense>
   )
 }
