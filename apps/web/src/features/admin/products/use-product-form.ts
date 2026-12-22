@@ -12,6 +12,7 @@ import {
   toSaveRequest,
   type ProductFormErrors,
   type ProductFormValues,
+  type ToneValues,
 } from './product-form-values'
 import { useProductStore } from './product-store'
 import { saveProduct } from './save-product'
@@ -30,21 +31,33 @@ export const useProductForm = ({ product, categories, formRef }: ProductFormInpu
     product ? toFormValues(product, categories) : emptyProductValues,
   )
   const [errors, setErrors] = useState<ProductFormErrors>({})
+  const [failedAttempts, setFailedAttempts] = useState(0)
   const [saveError, setSaveError] = useState<string | null>(null)
   const [openToneId, setOpenToneId] = useState<string | null>(null)
 
   // Lleva al primer campo con error, que en celular suele quedar fuera de la pantalla.
   useEffect(() => {
-    if (Object.keys(errors).length > 0) {
+    if (failedAttempts > 0) {
       formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
     }
-  }, [errors, formRef])
+  }, [failedAttempts, formRef])
+
+  /** Quita el error de un campo cuando se corrige. Al guardar se revisa todo otra vez. */
+  const clearErrors = (fields: string[]) => {
+    setErrors((current) =>
+      Object.fromEntries(Object.entries(current).filter(([field]) => !fields.includes(field))),
+    )
+  }
 
   const update = (changes: Partial<ProductFormValues>) => {
+    clearErrors(Object.keys(changes))
     setValues((current) => ({ ...current, ...changes }))
   }
 
   const addPhotos = (photos: string[]) => {
+    if (photos.length > 0) {
+      clearErrors(['photos'])
+    }
     setValues((current) => ({
       ...current,
       photos: [...new Set([...current.photos, ...photos])],
@@ -65,6 +78,28 @@ export const useProductForm = ({ product, categories, formRef }: ProductFormInpu
     }))
   }
 
+  const addTone = (tone: ToneValues) => {
+    setValues((current) => ({ ...current, tones: [...current.tones, tone] }))
+    setOpenToneId(tone.id)
+  }
+
+  const updateTone = (toneId: string, changes: Partial<ToneValues>) => {
+    clearErrors(['tones'])
+    setValues((current) => ({
+      ...current,
+      tones: current.tones.map((tone) => (tone.id === toneId ? { ...tone, ...changes } : tone)),
+    }))
+  }
+
+  const removeTone = (toneId: string) => {
+    clearErrors(['tones'])
+    setValues((current) => ({
+      ...current,
+      tones: current.tones.filter((tone) => tone.id !== toneId),
+    }))
+    setOpenToneId(null)
+  }
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const foundErrors = findProductErrors(values)
@@ -74,6 +109,7 @@ export const useProductForm = ({ product, categories, formRef }: ProductFormInpu
       setOpenToneId(values.tones.find(hasToneProblem)?.id ?? null)
     }
     if (Object.keys(foundErrors).length > 0) {
+      setFailedAttempts((attempts) => attempts + 1)
       return
     }
     startSaving(async () => {
@@ -99,6 +135,9 @@ export const useProductForm = ({ product, categories, formRef }: ProductFormInpu
     addPhotos,
     removePhoto,
     makeMainPhoto,
+    addTone,
+    updateTone,
+    removeTone,
     handleSubmit,
   }
 }

@@ -4,6 +4,7 @@ import { useRef, type FC } from 'react'
 import type { Category, ProductDetail } from '@della/contracts'
 import { buttonStyles } from '@/components/ui/button-styles'
 import { AvailabilitySwitch } from './availability-switch'
+import { CategoryField } from './category-field'
 import { fieldErrorProps, fieldStyles, FormField } from './form-field'
 import { PhotoPicker } from './photo-picker'
 import {
@@ -12,6 +13,7 @@ import {
   MAX_PRODUCT_NAME_LENGTH,
 } from './product-form-values'
 import { ToneList } from './tone-list'
+import { useAdminCategories } from './use-admin-categories'
 import { useProductForm } from './use-product-form'
 
 type ProductFormProps = {
@@ -20,7 +22,12 @@ type ProductFormProps = {
   brandNames: string[]
 }
 
-export const ProductForm: FC<ProductFormProps> = ({ product, categories, brandNames }) => {
+export const ProductForm: FC<ProductFormProps> = ({
+  product,
+  categories: serverCategories,
+  brandNames,
+}) => {
+  const categories = useAdminCategories(serverCategories)
   const formRef = useRef<HTMLFormElement>(null)
   const form = useProductForm({ product, categories, formRef })
   const { values, errors, update } = form
@@ -78,24 +85,12 @@ export const ProductForm: FC<ProductFormProps> = ({ product, categories, brandNa
         </FormField>
       </div>
 
-      <FormField id="categoria" label="Categoría" error={errors.categoryId}>
-        <select
-          id="categoria"
-          value={values.categoryId}
-          onChange={(event) => update({ categoryId: event.target.value })}
-          className={fieldStyles({ invalid: Boolean(errors.categoryId) })}
-          {...fieldErrorProps('categoria', errors.categoryId)}
-        >
-          <option value="" disabled>
-            Escoge una
-          </option>
-          {categories.map((category) => (
-            <option key={category.id} value={category.id}>
-              {category.name}
-            </option>
-          ))}
-        </select>
-      </FormField>
+      <CategoryField
+        categories={categories}
+        value={values.categoryId}
+        error={errors.categoryId}
+        onChange={(categoryId) => update({ categoryId })}
+      />
 
       <FormField id="marca" label="Marca">
         <input
@@ -120,7 +115,9 @@ export const ProductForm: FC<ProductFormProps> = ({ product, categories, brandNa
         openToneId={form.openToneId}
         error={errors.tones}
         onOpen={form.setOpenToneId}
-        onChange={(tones) => update({ tones })}
+        onAdd={form.addTone}
+        onToneChange={form.updateTone}
+        onRemove={form.removeTone}
       />
 
       <FormField id="descripcion" label="Descripción">
