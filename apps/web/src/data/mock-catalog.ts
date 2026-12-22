@@ -242,9 +242,17 @@ export const mockProducts: ProductDetail[] = [
 export const mockShippingZones: ShippingZone[] = [
   {
     id: 'zona-local',
-    name: 'Mocoa y Villagarzón',
+    name: 'Mocoa',
     description: 'Domicilio',
     price: 0,
+    allowsCashOnDelivery: true,
+  },
+  {
+    // Ya no es gratis. Tarifa por confirmar: mientras tanto usa la regional.
+    id: 'zona-villagarzon',
+    name: 'Villagarzón',
+    description: 'Domicilio',
+    price: 11000,
     allowsCashOnDelivery: true,
   },
   {

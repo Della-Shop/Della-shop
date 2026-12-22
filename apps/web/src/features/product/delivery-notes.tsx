@@ -2,7 +2,7 @@ import type { FC } from 'react'
 import { CheckIcon } from '@/components/ui/icons'
 
 const NOTES = [
-  'Entrega gratis en Mocoa y Villagarzón.',
+  'Entrega gratis en Mocoa.',
   'Envíos a todo Colombia con Interrapidísimo, de 2 a 5 días hábiles.',
   'Pagas por Nequi, o al recibir si estás en Mocoa o Villagarzón.',
 ]
