@@ -27,9 +27,7 @@ export const Hero: FC<HeroProps> = ({ highlightedProducts }) => {
               Cómo comprar
             </ButtonLink>
           </div>
-          <p className="text-ink-soft hidden md:block">
-            Pagas por Nequi, o al recibir en Mocoa y Villagarzón.
-          </p>
+          <p className="text-ink-soft hidden md:block">Pagas por Nequi, o al recibir en Mocoa.</p>
         </div>
         <div className="mx-auto w-4/5 max-w-xl md:w-full">
           <HeroArt highlightedProducts={highlightedProducts} />
@@ -38,9 +36,7 @@ export const Hero: FC<HeroProps> = ({ highlightedProducts }) => {
           <ButtonLink href={routes.catalog} full>
             Ver catálogo
           </ButtonLink>
-          <p className="text-ink-soft text-center text-sm">
-            Nequi, o pago al recibir en Mocoa y Villagarzón
-          </p>
+          <p className="text-ink-soft text-center text-sm">Nequi, o pago al recibir en Mocoa</p>
         </div>
       </Container>
     </section>
