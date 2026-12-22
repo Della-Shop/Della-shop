@@ -242,7 +242,7 @@ export const mockProducts: ProductDetail[] = [
 export const mockShippingZones: ShippingZone[] = [
   {
     id: 'zona-local',
-    name: 'Mocoa y Villagarzón',
+    name: 'Mocoa',
     description: 'Domicilio',
     price: 0,
     allowsCashOnDelivery: true,

@@ -4,7 +4,7 @@ import { SectionTitle } from '@/components/ui/section-title'
 const STEPS = [
   { title: 'Escoge tus productos', text: 'Agrégalos al carrito con su tono.' },
   { title: 'Confirma por WhatsApp', text: 'Te abrimos el chat con el pedido ya escrito.' },
-  { title: 'Paga y recibe', text: 'Por Nequi, o al recibir si estás en Mocoa o Villagarzón.' },
+  { title: 'Paga y recibe', text: 'Por Nequi, o al recibir si estás en Mocoa.' },
 ]
 
 export const HowToBuy: FC = () => {

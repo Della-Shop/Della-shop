@@ -114,6 +114,14 @@ export const TrashIcon: FC<IconProps> = ({ className }) => {
   )
 }
 
+export const ChevronRightIcon: FC<IconProps> = ({ className }) => {
+  return (
+    <BaseIcon className={className}>
+      <path d="m9 5 7 7-7 7" />
+    </BaseIcon>
+  )
+}
+
 export const ChevronLeftIcon: FC<IconProps> = ({ className }) => {
   return (
     <BaseIcon className={className}>
