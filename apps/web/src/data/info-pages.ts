@@ -31,11 +31,11 @@ export const shippingPage: HelpPageContent = {
 export const shippingBlocks: TextBlock[] = [
   {
     title: 'Cómo pagas',
-    text: 'Por Nequi desde cualquier parte del país. Al recibir, solo en Mocoa y Villagarzón.',
+    text: 'Por Nequi desde cualquier parte del país. Al recibir, solo en Mocoa.',
   },
   {
     title: 'Cuál es tu zona',
-    text: 'Mocoa y Villagarzón tienen su propia tarifa. Regional: [municipios por confirmar]. El resto del país es Nacional. Si tienes dudas, pregúntanos por WhatsApp antes de pedir.',
+    text: 'Mocoa tiene entrega gratis. Regional: [municipios por confirmar]. El resto del país es Nacional. Si tienes dudas, pregúntanos por WhatsApp antes de pedir.',
   },
   {
     title: 'Puntos de entrega en Mocoa',
@@ -98,11 +98,11 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         question: '¿Puedo pagar al recibir?',
-        answer: 'Sí, si estás en Mocoa o Villagarzón. Para el resto del país el pago es por Nequi.',
+        answer: 'Sí, si estás en Mocoa. Para el resto del país el pago es por Nequi.',
       },
       {
         question: '¿Puedo pagar con tarjeta?',
-        answer: 'No. Recibimos Nequi y, en Mocoa y Villagarzón, pago al recibir.',
+        answer: 'No. Recibimos Nequi y, en Mocoa, pago al recibir.',
       },
     ],
   },
@@ -111,8 +111,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         question: '¿Cuánto demora el envío?',
-        answer:
-          'Con Interrapidísimo, de 2 a 5 días hábiles. En Mocoa y Villagarzón hacemos entrega a domicilio.',
+        answer: 'Con Interrapidísimo, de 2 a 5 días hábiles. En Mocoa hacemos entrega a domicilio.',
       },
       {
         question: '¿Envían fuera de Colombia?',
