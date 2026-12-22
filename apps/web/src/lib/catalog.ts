@@ -12,6 +12,7 @@ import {
   mockShippingZones,
   mockStoreSettings,
 } from '@/data/mock-catalog'
+import { normalizeText } from './normalize-text'
 
 // Punto único de acceso a los datos de la tienda. Hoy lee datos de prueba;
 // cuando exista la API, solo cambia el cuerpo de estas funciones.
@@ -20,7 +21,7 @@ const NEW_ARRIVALS_LIMIT = 5
 const RELATED_LIMIT = 4
 export const CATALOG_PAGE_SIZE = 12
 
-const toSummary = (product: ProductDetail): ProductSummary => {
+export const toSummary = (product: ProductDetail): ProductSummary => {
   return {
     id: product.id,
     slug: product.slug,
@@ -33,13 +34,6 @@ const toSummary = (product: ProductDetail): ProductSummary => {
     category: product.category,
     brand: product.brand,
   }
-}
-
-const COMBINING_ACCENTS = /[\u0300-\u036f]/g
-
-/** Quita tildes y mayúsculas para que "rimel" encuentre "Rímel". */
-const normalizeText = (text: string) => {
-  return text.normalize('NFD').replace(COMBINING_ACCENTS, '').toLowerCase().trim()
 }
 
 const effectivePrice = (product: ProductSummary) => {
