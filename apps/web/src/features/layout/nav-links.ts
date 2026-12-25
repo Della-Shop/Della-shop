@@ -10,8 +10,7 @@ export const shopNavLinks = [
 
 export const helpNavLinks = [
   { label: 'Envíos y pagos', href: routes.shipping },
-  { label: 'Cambios', href: routes.returns },
+  { label: 'Devoluciones', href: routes.returns },
   { label: 'Preguntas frecuentes', href: routes.faq },
   { label: 'Contacto', href: routes.contact },
-  { label: 'Tratamiento de datos', href: routes.dataPolicy },
 ] as const

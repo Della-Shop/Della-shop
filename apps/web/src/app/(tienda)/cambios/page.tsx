@@ -14,7 +14,9 @@ const ReturnsPage = () => {
   return (
     <HelpPage content={returnsPage} currentHref={routes.returns}>
       <TextBlocks blocks={returnsBlocks} />
-      <WhatsappLink message="Hola, quiero pedir un cambio.">Pedir un cambio</WhatsappLink>
+      <WhatsappLink message="Hola, tengo una pregunta sobre una devolución.">
+        Preguntar por WhatsApp
+      </WhatsappLink>
     </HelpPage>
   )
 }

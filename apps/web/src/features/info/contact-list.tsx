@@ -1,6 +1,8 @@
 import type { FC } from 'react'
 import type { StoreSettings } from '@della/contracts'
 import { contactDetails } from '@/data/info-pages'
+import { formatPhone } from '@/lib/format-phone'
+import { whatsappUrl } from '@/lib/routes'
 import { PendingText } from './pending-text'
 
 type ContactRowProps = {
@@ -38,7 +40,11 @@ type ContactListProps = {
 export const ContactList: FC<ContactListProps> = ({ settings }) => {
   return (
     <dl>
-      <ContactRow label="WhatsApp" value={contactDetails.whatsapp} />
+      <ContactRow
+        label="WhatsApp"
+        value={formatPhone(settings.whatsappNumber)}
+        href={whatsappUrl(settings.whatsappNumber)}
+      />
       <ContactRow label="Instagram" value={settings.socialHandle} href={settings.instagramUrl} />
       <ContactRow label="TikTok" value={settings.socialHandle} href={settings.tiktokUrl} />
       <ContactRow label="Horario de atención" value={contactDetails.openingHours} />

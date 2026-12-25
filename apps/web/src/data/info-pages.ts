@@ -31,11 +31,15 @@ export const shippingPage: HelpPageContent = {
 export const shippingBlocks: TextBlock[] = [
   {
     title: 'Cómo pagas',
-    text: 'Por Nequi desde cualquier parte del país. Al recibir, solo en Mocoa.',
+    text: 'Por Nequi desde cualquier parte del país. Al recibir, solo en Mocoa. Para envíos fuera de Mocoa, los productos se pagan antes de enviarlos.',
+  },
+  {
+    title: 'Cuánto cuesta el envío',
+    text: 'En Mocoa es gratis. Para el resto del país se calcula según el peso y volumen del paquete, y te lo damos a conocer al generar la guía de seguimiento.',
   },
   {
     title: 'Cuál es tu zona',
-    text: 'Mocoa tiene entrega gratis. Regional: [municipios por confirmar]. El resto del país es Nacional. Si tienes dudas, pregúntanos por WhatsApp antes de pedir.',
+    text: 'Regional son los demás municipios de Putumayo: Colón, Orito, Puerto Asís, Puerto Caicedo, Puerto Guzmán, Puerto Leguízamo, San Francisco, San Miguel (La Dorada), Santiago, Sibundoy, Valle del Guamuez (La Hormiga) y Villagarzón. El resto del país es Nacional.',
   },
   {
     title: 'Puntos de entrega en Mocoa',
@@ -44,27 +48,27 @@ export const shippingBlocks: TextBlock[] = [
 ]
 
 export const returnsPage: HelpPageContent = {
-  title: 'Cambios',
-  intro: 'Revisa tu pedido cuando llegue. Si algo no está bien, escríbenos.',
+  title: 'Devoluciones',
+  intro: 'Condiciones de pago, envío y reembolso para pedidos fuera de Mocoa.',
   illustrationUrl: '/ilustraciones/rubor.svg',
 }
 
 export const returnsBlocks: TextBlock[] = [
   {
-    title: 'Cuándo hacemos cambios',
-    text: 'El producto debe estar sellado, sin usar y en su empaque original. Tienes [número de días] desde que recibes el pedido.',
+    title: 'Pago antes del envío',
+    text: 'Para hacer envíos nacionales debes pagar primero el valor de los productos que quieres comprar.',
   },
   {
-    title: 'Si llegó dañado o equivocado',
-    text: 'Envíanos por WhatsApp una foto del producto y el número de tu pedido. [Solución que ofrece la tienda].',
+    title: 'Valor del envío',
+    text: 'Se calcula según el peso y volumen del paquete. Te lo damos a conocer al generar la guía de seguimiento.',
   },
   {
-    title: 'Quién paga el envío del cambio',
-    text: '[Por confirmar: la tienda o el cliente, según el caso].',
+    title: 'Tiempo de entrega',
+    text: 'De 3 a 5 días hábiles.',
   },
   {
-    title: 'Si te arrepientes de la compra',
-    text: '[Derecho de retracto: texto por revisar según la Ley 1480 de 2011].',
+    title: 'Si no recibes el pedido',
+    text: 'Si la transportadora nos devuelve el paquete, te reembolsamos los productos descontando el valor del envío. Si prefieres que lo enviemos de nuevo, debes pagar antes el nuevo envío.',
   },
 ]
 
@@ -88,8 +92,12 @@ export const faqGroups: FaqGroup[] = [
           'Cuando envías el mensaje en WhatsApp. Si se abre el chat y no pulsas enviar, tu pedido no nos llega.',
       },
       {
+        question: '¿Qué hacen con mis datos?',
+        answer: 'Solo los usamos para preparar y entregar tu pedido. No te enviamos publicidad.',
+      },
+      {
         question: '¿Puedo cancelar mi pedido?',
-        answer: 'Escríbenos por WhatsApp lo antes posible. [Hasta cuándo se puede cancelar].',
+        answer: 'Sí, antes de que lo enviemos. Escríbenos por WhatsApp lo antes posible.',
       },
     ],
   },
@@ -107,20 +115,25 @@ export const faqGroups: FaqGroup[] = [
     ],
   },
   {
-    title: 'Envíos y cambios',
+    title: 'Envíos y devoluciones',
     items: [
       {
         question: '¿Cuánto demora el envío?',
-        answer: 'Con Interrapidísimo, de 2 a 5 días hábiles. En Mocoa hacemos entrega a domicilio.',
+        answer: 'Con Interrapidísimo, de 3 a 5 días hábiles. En Mocoa hacemos entrega a domicilio.',
       },
       {
         question: '¿Envían fuera de Colombia?',
         answer: 'No. Solo hacemos envíos dentro de Colombia.',
       },
       {
-        question: '¿Puedo cambiar un producto?',
+        question: '¿Cuánto cuesta el envío?',
         answer:
-          'Sí, si está sellado, sin usar y en su empaque original. En la página de cambios están las condiciones.',
+          'En Mocoa es gratis. Para el resto del país depende del peso y volumen del paquete, y te lo confirmamos por WhatsApp.',
+      },
+      {
+        question: '¿Qué pasa si no recibo el pedido?',
+        answer:
+          'Si la transportadora nos lo devuelve, te reembolsamos los productos descontando el envío, o lo enviamos de nuevo si pagas antes el nuevo envío.',
       },
     ],
   },
@@ -133,13 +146,13 @@ export const contactPage: HelpPageContent = {
 }
 
 export const contactDetails = {
-  whatsapp: '[Número por confirmar]',
-  openingHours: '[Por confirmar]',
+  openingHours:
+    'Lunes a sábado, de 8 a. m. a 8 p. m. Domingos y festivos podemos tardar más en responder',
   location: 'Mocoa, Putumayo. Sin tienda física',
 } as const
 
 export const dataPolicyPage: HelpPageContent = {
-  title: 'Tratamiento de datos',
+  title: 'Cómo cuidamos tus datos',
   intro: 'Qué datos te pedimos, para qué los usamos y cómo puedes borrarlos.',
   illustrationUrl: '/ilustraciones/brocha.svg',
 }

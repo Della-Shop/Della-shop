@@ -10,7 +10,7 @@ import { CartEmpty } from '@/features/cart/cart-empty'
 import { CartLoadError } from '@/features/cart/cart-load-error'
 import { CartSkeleton } from '@/features/cart/cart-skeleton'
 import { CartSummary } from '@/features/cart/cart-summary'
-import { formatPrice } from '@/lib/format-price'
+import { formatShipping, totalLabel } from '@/lib/format-shipping'
 import { paymentLabels } from '@/lib/order-message'
 import { routes } from '@/lib/routes'
 import { ChoiceCard } from './choice-card'
@@ -89,7 +89,7 @@ export const OrderForm: FC<OrderFormProps> = ({ zones, whatsappNumber }) => {
             description={zone.description}
             isSelected={zone.id === form.zone?.id}
             onSelect={form.selectZone}
-            trailing={formatPrice(zone.price)}
+            trailing={formatShipping(zone.price)}
           />
         ))}
       </fieldset>
@@ -119,9 +119,16 @@ export const OrderForm: FC<OrderFormProps> = ({ zones, whatsappNumber }) => {
       <CartSummary
         units={form.cart.units}
         subtotal={form.subtotal}
-        shippingLabel={formatPrice(form.shippingPrice)}
+        shippingLabel={formatShipping(form.shippingPrice)}
+        totalLabel={totalLabel(form.shippingPrice)}
         total={form.total}
       />
+      {form.shippingPrice === null && (
+        <p className="text-ink-soft text-sm text-pretty">
+          El envío se calcula según el peso y volumen del paquete. Te confirmamos el valor por
+          WhatsApp.
+        </p>
+      )}
 
       <label className="flex cursor-pointer items-start gap-3">
         <input
@@ -131,11 +138,10 @@ export const OrderForm: FC<OrderFormProps> = ({ zones, whatsappNumber }) => {
           className="accent-brand mt-0.5 size-6 shrink-0"
         />
         <span className="text-pretty">
-          Autorizo el uso de mis datos para gestionar este pedido.{' '}
+          Acepto que Della Shop use mis datos para preparar y entregar mi pedido.{' '}
           <Link href={routes.dataPolicy} className="text-brand font-semibold underline">
-            Ver tratamiento de datos
+            Cómo los cuidamos
           </Link>
-          .
         </span>
       </label>
 

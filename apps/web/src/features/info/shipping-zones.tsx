@@ -1,9 +1,11 @@
 import type { FC } from 'react'
 import type { ShippingZone } from '@della/contracts'
-import { formatPrice } from '@/lib/format-price'
+import { formatShipping } from '@/lib/format-shipping'
 
 const paymentNote = (zone: ShippingZone) => {
-  return zone.allowsCashOnDelivery ? 'Pagas por Nequi o al recibir' : 'Pagas por Nequi'
+  return zone.allowsCashOnDelivery
+    ? 'Pagas por Nequi o al recibir'
+    : 'Pagas por Nequi antes del envío'
 }
 
 type ShippingZonesProps = {
@@ -23,8 +25,8 @@ export const ShippingZones: FC<ShippingZonesProps> = ({ zones }) => {
             <p>{zone.description}</p>
             <p>{paymentNote(zone)}</p>
           </div>
-          <p className="text-brand w-20 shrink-0 text-right text-xl font-bold">
-            {formatPrice(zone.price)}
+          <p className="text-brand shrink-0 text-right text-lg font-bold md:w-36 md:text-xl">
+            {formatShipping(zone.price)}
           </p>
         </li>
       ))}
