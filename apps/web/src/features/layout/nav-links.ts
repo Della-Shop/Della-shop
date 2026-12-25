@@ -13,5 +13,4 @@ export const helpNavLinks = [
   { label: 'Devoluciones', href: routes.returns },
   { label: 'Preguntas frecuentes', href: routes.faq },
   { label: 'Contacto', href: routes.contact },
-  { label: 'Tratamiento de datos', href: routes.dataPolicy },
 ] as const

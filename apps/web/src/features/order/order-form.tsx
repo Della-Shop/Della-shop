@@ -138,11 +138,10 @@ export const OrderForm: FC<OrderFormProps> = ({ zones, whatsappNumber }) => {
           className="accent-brand mt-0.5 size-6 shrink-0"
         />
         <span className="text-pretty">
-          Autorizo el uso de mis datos para gestionar este pedido.{' '}
+          Acepto que Della Shop use mis datos para preparar y entregar mi pedido.{' '}
           <Link href={routes.dataPolicy} className="text-brand font-semibold underline">
-            Ver tratamiento de datos
+            Cómo los cuidamos
           </Link>
-          .
         </span>
       </label>
 
