@@ -269,15 +269,15 @@ export const mockShippingZones: ShippingZone[] = [
   {
     id: 'zona-regional',
     name: 'Regional',
-    description: 'Interrapidísimo, 2 a 5 días hábiles',
-    price: 11000,
+    description: 'Otros municipios de Putumayo, 3 a 5 días hábiles',
+    price: null,
     allowsCashOnDelivery: false,
   },
   {
     id: 'zona-nacional',
     name: 'Nacional',
-    description: 'Interrapidísimo, 2 a 5 días hábiles',
-    price: 18000,
+    description: 'Resto del país, 3 a 5 días hábiles',
+    price: null,
     allowsCashOnDelivery: false,
   },
 ]

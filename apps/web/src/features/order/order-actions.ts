@@ -51,7 +51,7 @@ export const createOrder = async (request: CreateOrderRequest): Promise<CreateOr
   }
 
   const subtotal = sumLines(lines)
-  const total = subtotal + zone.price
+  const total = subtotal + (zone.price ?? 0)
   if (total !== request.expectedTotal) {
     return fail('PRICE_CHANGED', 'Los precios cambiaron. Revisa el total antes de pedir.')
   }

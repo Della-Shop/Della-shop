@@ -72,7 +72,8 @@ export type ShippingZone = {
   id: string
   name: string
   description: string
-  price: Cop
+  /** Es null si se calcula según peso y volumen, y se confirma por WhatsApp. */
+  price: Cop | null
   allowsCashOnDelivery: boolean
 }
 
@@ -105,7 +106,7 @@ export type CreateOrderRequest = {
   shippingZoneId: string
   paymentMethod: PaymentMethod
   dataConsent: boolean
-  /** Total que vio el cliente. Si no coincide con el del servidor, responde PRICE_CHANGED. */
+  /** Total que vio el cliente, sin el envío si está por confirmar. Si no coincide con el del servidor, responde PRICE_CHANGED. */
   expectedTotal: Cop
   items: OrderItemInput[]
 }
@@ -114,7 +115,8 @@ export type CreateOrderResponse = {
   /** Número del pedido, como `DS-0001`. Es null si no se pudo guardar (plan de respaldo). */
   number: string | null
   subtotal: Cop
-  shippingPrice: Cop
+  /** Es null si el envío está por confirmar: el total no lo incluye. */
+  shippingPrice: Cop | null
   total: Cop
   whatsappUrl: string
 }

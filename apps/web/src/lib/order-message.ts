@@ -1,5 +1,6 @@
 import type { Cop, PaymentMethod } from '@della/contracts'
 import { formatPrice } from './format-price'
+import { formatShipping, totalLabel } from './format-shipping'
 import type { PricedLine } from './order-lines'
 
 export const paymentLabels: Record<PaymentMethod, string> = {
@@ -11,7 +12,7 @@ type OrderMessageInput = {
   number: string | null
   lines: PricedLine[]
   subtotal: Cop
-  shippingPrice: Cop
+  shippingPrice: Cop | null
   total: Cop
   customerName: string
   city: string
@@ -39,8 +40,8 @@ export const buildOrderMessage = (order: OrderMessageInput) => {
     ...order.lines.map(describeLine),
     '',
     `Productos: ${formatPrice(order.subtotal)}`,
-    `Envío: ${formatPrice(order.shippingPrice)}`,
-    `Total: ${formatPrice(order.total)}`,
+    `Envío: ${formatShipping(order.shippingPrice)}`,
+    `${totalLabel(order.shippingPrice)}: ${formatPrice(order.total)}`,
     '',
     `Nombre: ${order.customerName}`,
     `Ciudad: ${order.city}`,
