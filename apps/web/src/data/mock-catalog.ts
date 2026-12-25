@@ -269,22 +269,21 @@ export const mockShippingZones: ShippingZone[] = [
   {
     id: 'zona-regional',
     name: 'Regional',
-    description: 'Interrapidísimo, 2 a 5 días hábiles',
-    price: 11000,
+    description: 'Otros municipios de Putumayo, 3 a 5 días hábiles',
+    price: null,
     allowsCashOnDelivery: false,
   },
   {
     id: 'zona-nacional',
     name: 'Nacional',
-    description: 'Interrapidísimo, 2 a 5 días hábiles',
-    price: 18000,
+    description: 'Resto del país, 3 a 5 días hábiles',
+    price: null,
     allowsCashOnDelivery: false,
   },
 ]
 
 export const mockStoreSettings: StoreSettings = {
-  // Número de prueba: el real se configura en el panel.
-  whatsappNumber: '573000000000',
+  whatsappNumber: '573127422447',
   instagramUrl: 'https://www.instagram.com/della.shop___/',
   tiktokUrl: 'https://www.tiktok.com/@della.shop___',
   socialHandle: '@della.shop___',

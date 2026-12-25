@@ -1,11 +1,11 @@
-# Verifica cada pull request y cada cambio en main antes de unirlo.
+# Verifica cada pull request y cada cambio en develop y main.
 # Si un paso falla, GitHub marca el PR en rojo y muestra cuál fue.
 name: CI
 
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, develop]
 
 # Si llega un commit nuevo al mismo PR, se cancela la verificación anterior.
 concurrency:

@@ -29,7 +29,7 @@ const fallbackWhatsappUrl = ({ request, lines, subtotal, zone, whatsappNumber }:
     lines,
     subtotal,
     shippingPrice: zone.price,
-    total: subtotal + zone.price,
+    total: subtotal + (zone.price ?? 0),
     customerName: request.customerName,
     city: request.city,
     zoneName: zone.name,
@@ -48,7 +48,8 @@ export const useOrderForm = (zones: ShippingZone[], whatsappNumber: string) => {
   // Si la zona no permite contraentrega, el pago pasa a Nequi sin que el cliente tenga que hacer nada.
   const paymentMethod: PaymentMethod = zone?.allowsCashOnDelivery ? chosenPayment : 'NEQUI'
   const subtotal = cart.status === 'ready' ? cart.subtotal : 0
-  const shippingPrice = zone?.price ?? 0
+  const shippingPrice = zone?.price ?? null
+  const total = subtotal + (shippingPrice ?? 0)
 
   const submitOrder = async (_previous: ApiError | null, formData: FormData) => {
     if (cart.status !== 'ready' || !zone) {
@@ -60,7 +61,7 @@ export const useOrderForm = (zones: ShippingZone[], whatsappNumber: string) => {
       shippingZoneId: zone.id,
       paymentMethod,
       dataConsent: formData.get('dataConsent') === 'on',
-      expectedTotal: subtotal + shippingPrice,
+      expectedTotal: total,
       items: useCartStore.getState().lines,
     }
     try {
@@ -99,7 +100,7 @@ export const useOrderForm = (zones: ShippingZone[], whatsappNumber: string) => {
     selectPayment: setChosenPayment,
     subtotal,
     shippingPrice,
-    total: subtotal + shippingPrice,
+    total,
     error,
     handleSubmit,
     isPending,
