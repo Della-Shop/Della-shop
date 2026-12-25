@@ -1,8 +1,8 @@
 import type { ChangeEvent, FC } from 'react'
 import { TrashIcon } from '@/components/ui/icons'
+import { fieldStyles, FormField } from '@/features/admin/form/form-field'
+import { createLocalId } from '@/features/admin/storage/create-local-id'
 import { AvailabilitySwitch } from './availability-switch'
-import { createLocalId } from './create-local-id'
-import { fieldStyles, FormField } from './form-field'
 import {
   formatPriceInput,
   MAX_TONE_NAME_LENGTH,

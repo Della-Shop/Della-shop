@@ -1,7 +1,7 @@
 import type { ApiError, Category, ProductDetail, SaveProductRequest } from '@della/contracts'
+import { createLocalId } from '@/features/admin/storage/create-local-id'
 import { slugify } from '@/lib/slugify'
 import { useAvailabilityStore } from './availability-store'
-import { createLocalId } from './create-local-id'
 import { useProductStore } from './product-store'
 
 export type SaveProductResult = { isOk: true } | { isOk: false; error: ApiError }

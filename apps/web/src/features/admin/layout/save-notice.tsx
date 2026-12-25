@@ -2,22 +2,24 @@
 
 import { useEffect, type FC } from 'react'
 import { CheckIcon } from '@/components/ui/icons'
-import { useProductStore } from './product-store'
 
 const NOTICE_DURATION_MS = 6000
 
-/** Confirma en la lista que el producto quedó guardado y se quita solo. */
-export const SaveNotice: FC = () => {
-  const notice = useProductStore((state) => state.notice)
-  const setNotice = useProductStore((state) => state.setNotice)
+type SaveNoticeProps = {
+  notice: string | null
+  /** Debe ser estable: si cambia, el tiempo vuelve a empezar. */
+  onDismiss: () => void
+}
 
+/** Confirma en la lista que algo quedó guardado y se quita solo. */
+export const SaveNotice: FC<SaveNoticeProps> = ({ notice, onDismiss }) => {
   useEffect(() => {
     if (!notice) {
       return
     }
-    const timer = setTimeout(() => setNotice(null), NOTICE_DURATION_MS)
+    const timer = setTimeout(onDismiss, NOTICE_DURATION_MS)
     return () => clearTimeout(timer)
-  }, [notice, setNotice])
+  }, [notice, onDismiss])
 
   return (
     <div role="status">
