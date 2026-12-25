@@ -3,7 +3,7 @@
 import { Suspense, type FC, type ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { BoxIcon, HomeIcon } from '@/components/ui/icons'
+import { BoxIcon, HomeIcon, ListIcon } from '@/components/ui/icons'
 import { cn } from '@/lib/cn'
 import { routes } from '@/lib/routes'
 
@@ -13,9 +13,10 @@ type AdminLink = {
   icon: ReactNode
 }
 
-// Pedidos, Categorías y Tienda se agregan aquí cuando exista cada vista.
+// Categorías y Tienda se agregan aquí cuando exista cada vista.
 const ADMIN_LINKS: AdminLink[] = [
   { label: 'Productos', href: routes.adminProducts, icon: <BoxIcon className="size-5.5" /> },
+  { label: 'Pedidos', href: routes.adminOrders, icon: <ListIcon className="size-5.5" /> },
   { label: 'Ver tienda', href: routes.home, icon: <HomeIcon className="size-5.5" /> },
 ]
 
