@@ -1,20 +1,20 @@
 'use client'
 
 import type { FC } from 'react'
-import type { Category, ProductDetail } from '@della/contracts'
+import type { AdminCategory, ProductDetail } from '@della/contracts'
 import { ButtonLink } from '@/components/ui/button-link'
+import { usePanelStorage } from '@/features/admin/storage/use-panel-storage'
 import { routes } from '@/lib/routes'
 import { useAvailabilityStore } from './availability-store'
 import { ProductForm } from './product-form'
 import { ProductFormSkeleton } from './product-form-skeleton'
 import { useProductStore } from './product-store'
-import { usePanelStorage } from './use-panel-storage'
 
 type ProductEditorProps = {
   productId: string
   /** Producto del servidor. Es null si solo existe en este navegador. */
   product: ProductDetail | null
-  categories: Category[]
+  categories: AdminCategory[]
   brandNames: string[]
 }
 

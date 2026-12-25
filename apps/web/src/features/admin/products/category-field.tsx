@@ -1,15 +1,15 @@
 'use client'
 
 import { useState, type ChangeEvent, type FC } from 'react'
-import type { Category } from '@della/contracts'
-import { fieldErrorProps, fieldStyles, FormField } from './form-field'
+import type { AdminCategory } from '@della/contracts'
+import { fieldErrorProps, fieldStyles, FormField } from '@/features/admin/form/form-field'
 import { NewCategoryForm } from './new-category-form'
 
 const CATEGORY_FIELD_ID = 'categoria'
 const NEW_CATEGORY_OPTION = 'crear-categoria'
 
 type CategoryFieldProps = {
-  categories: Category[]
+  categories: AdminCategory[]
   value: string
   error: string | undefined
   onChange: (categoryId: string) => void
@@ -35,7 +35,7 @@ export const CategoryField: FC<CategoryFieldProps> = ({ categories, value, error
     onChange(previousId)
     setIsCreating(false)
   }
-  const handleCreated = (category: Category) => {
+  const handleCreated = (category: AdminCategory) => {
     onChange(category.id)
     setIsCreating(false)
   }
@@ -56,6 +56,7 @@ export const CategoryField: FC<CategoryFieldProps> = ({ categories, value, error
           {categories.map((category) => (
             <option key={category.id} value={category.id}>
               {category.name}
+              {!category.isVisible && ' (oculta)'}
             </option>
           ))}
           <option value={NEW_CATEGORY_OPTION}>+ Crear categoría</option>

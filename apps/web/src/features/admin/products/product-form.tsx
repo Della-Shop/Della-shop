@@ -1,11 +1,12 @@
 'use client'
 
 import { useRef, type FC } from 'react'
-import type { Category, ProductDetail } from '@della/contracts'
+import type { AdminCategory, ProductDetail } from '@della/contracts'
 import { buttonStyles } from '@/components/ui/button-styles'
+import { useAdminCategories } from '@/features/admin/categories/use-admin-categories'
+import { fieldErrorProps, fieldStyles, FormField } from '@/features/admin/form/form-field'
 import { AvailabilitySwitch } from './availability-switch'
 import { CategoryField } from './category-field'
-import { fieldErrorProps, fieldStyles, FormField } from './form-field'
 import { PhotoPicker } from './photo-picker'
 import {
   formatPriceInput,
@@ -13,12 +14,11 @@ import {
   MAX_PRODUCT_NAME_LENGTH,
 } from './product-form-values'
 import { ToneList } from './tone-list'
-import { useAdminCategories } from './use-admin-categories'
 import { useProductForm } from './use-product-form'
 
 type ProductFormProps = {
   product: ProductDetail | null
-  categories: Category[]
+  categories: AdminCategory[]
   brandNames: string[]
 }
 
