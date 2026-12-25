@@ -11,6 +11,11 @@ export type Category = {
   imageUrl: string | null
 }
 
+/** Categoría como la ve el panel, que también muestra las ocultas. */
+export type AdminCategory = Category & {
+  isVisible: boolean
+}
+
 export type Brand = {
   id: string
   name: string
@@ -167,9 +172,14 @@ export type SaveProductRequest = {
   variants: ProductVariant[]
 }
 
-/** Cuerpo de `POST /admin/categories`. El slug lo pone el servidor. */
+/**
+ * Cuerpo de `POST /admin/categories` y `PATCH /admin/categories/:id`. El slug lo pone el servidor.
+ * El orden se cambia aparte, con `position` en el mismo PATCH.
+ */
 export type SaveCategoryRequest = {
   name: string
+  imageUrl: string | null
+  isVisible: boolean
 }
 
 export type ApiErrorCode =
@@ -177,6 +187,7 @@ export type ApiErrorCode =
   | 'NOT_FOUND'
   | 'PRODUCT_UNAVAILABLE'
   | 'PRICE_CHANGED'
+  | 'CATEGORY_IN_USE'
   | 'PAYMENT_NOT_ALLOWED'
   | 'TOO_MANY_REQUESTS'
 
