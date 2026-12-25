@@ -170,3 +170,28 @@ export const CloseIcon: FC<IconProps> = ({ className }) => {
     </BaseIcon>
   )
 }
+
+export const ChevronUpIcon: FC<IconProps> = ({ className }) => {
+  return (
+    <BaseIcon className={className}>
+      <path d="m5 15 7-7 7 7" />
+    </BaseIcon>
+  )
+}
+
+export const ChevronDownIcon: FC<IconProps> = ({ className }) => {
+  return (
+    <BaseIcon className={className}>
+      <path d="m5 9 7 7 7-7" />
+    </BaseIcon>
+  )
+}
+
+export const TagIcon: FC<IconProps> = ({ className }) => {
+  return (
+    <BaseIcon className={className}>
+      <path d="M4 4h8l8 8-8 8-8-8z" />
+      <path d="M8.5 8.5h.01" />
+    </BaseIcon>
+  )
+}
