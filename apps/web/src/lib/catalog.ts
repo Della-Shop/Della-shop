@@ -1,8 +1,10 @@
 import { cacheLife } from 'next/cache'
 import type {
+  AdminCategory,
   CartProduct,
   CatalogPage,
   CatalogQuery,
+  Category,
   ProductDetail,
   ProductSummary,
 } from '@della/contracts'
@@ -63,10 +65,15 @@ const sortProducts = (products: ProductSummary[], sort: CatalogQuery['sort']) =>
   return products
 }
 
+const toCategory = ({ id, name, slug, imageUrl }: AdminCategory): Category => {
+  return { id, name, slug, imageUrl }
+}
+
+/** Solo las visibles, en el orden del panel. */
 export const getCategories = async () => {
   'use cache'
   cacheLife('hours')
-  return mockCategories
+  return mockCategories.filter((category) => category.isVisible).map(toCategory)
 }
 
 export const getNewArrivals = async () => {
