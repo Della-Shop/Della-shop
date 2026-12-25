@@ -283,8 +283,7 @@ export const mockShippingZones: ShippingZone[] = [
 ]
 
 export const mockStoreSettings: StoreSettings = {
-  // Número de prueba: el real se configura en el panel.
-  whatsappNumber: '573000000000',
+  whatsappNumber: '573127422447',
   instagramUrl: 'https://www.instagram.com/della.shop___/',
   tiktokUrl: 'https://www.tiktok.com/@della.shop___',
   socialHandle: '@della.shop___',
