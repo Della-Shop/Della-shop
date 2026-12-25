@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 import { PlusIcon } from '@/components/ui/icons'
+import { FieldError } from '@/features/admin/form/form-field'
 import { cn } from '@/lib/cn'
-import { FieldError } from './form-field'
 import type { ToneValues } from './product-form-values'
 import { createTone, ToneEditor } from './tone-editor'
 

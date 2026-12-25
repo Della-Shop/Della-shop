@@ -2,8 +2,8 @@
 
 import type { ChangeEvent, FC } from 'react'
 import { CameraIcon, CloseIcon } from '@/components/ui/icons'
+import { FieldError, fieldErrorProps } from '@/features/admin/form/form-field'
 import { StarFrame } from '@/features/catalog/star-frame'
-import { FieldError, fieldErrorProps } from './form-field'
 import { MAX_PHOTOS } from './product-form-values'
 import { PHOTO_TYPES } from './resize-photo'
 import { usePhotoUpload } from './use-photo-upload'

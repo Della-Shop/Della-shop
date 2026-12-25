@@ -1,13 +1,13 @@
 'use client'
 
 import type { FC } from 'react'
-import type { Category } from '@della/contracts'
+import type { AdminCategory } from '@della/contracts'
+import { usePanelStorage } from '@/features/admin/storage/use-panel-storage'
 import { ProductForm } from './product-form'
 import { ProductFormSkeleton } from './product-form-skeleton'
-import { usePanelStorage } from './use-panel-storage'
 
 type NewProductProps = {
-  categories: Category[]
+  categories: AdminCategory[]
   brandNames: string[]
 }
 

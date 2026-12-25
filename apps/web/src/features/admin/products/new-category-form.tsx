@@ -1,15 +1,15 @@
 'use client'
 
 import { useState, type FC, type KeyboardEvent } from 'react'
-import type { Category } from '@della/contracts'
-import { createCategory, MAX_CATEGORY_NAME_LENGTH } from './create-category'
-import { fieldErrorProps, fieldStyles, FormField } from './form-field'
+import type { AdminCategory } from '@della/contracts'
+import { MAX_CATEGORY_NAME_LENGTH, saveCategory } from '@/features/admin/categories/save-category'
+import { fieldErrorProps, fieldStyles, FormField } from '@/features/admin/form/form-field'
 
 const NAME_FIELD_ID = 'categoria-nueva'
 
 type NewCategoryFormProps = {
-  categories: Category[]
-  onCreated: (category: Category) => void
+  categories: AdminCategory[]
+  onCreated: (category: AdminCategory) => void
   onCancel: () => void
 }
 
@@ -19,7 +19,11 @@ export const NewCategoryForm: FC<NewCategoryFormProps> = ({ categories, onCreate
   const [error, setError] = useState<string>()
 
   const handleCreate = async () => {
-    const result = await createCategory({ name }, categories)
+    const result = await saveCategory({
+      request: { name, imageUrl: null, isVisible: true },
+      categories,
+      existing: null,
+    })
     if (!result.isOk) {
       setError(result.error.message)
       return

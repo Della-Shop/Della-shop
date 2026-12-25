@@ -15,6 +15,9 @@ export const routes = {
   adminProduct: (id: string) => `/admin/productos/${id}`,
   adminOrders: '/admin/pedidos',
   adminOrder: (id: string) => `/admin/pedidos/${id}`,
+  adminCategories: '/admin/categorias',
+  adminNewCategory: '/admin/categorias/nueva',
+  adminCategory: (id: string) => `/admin/categorias/${id}`,
   category: (slug: string) => `/catalogo?categoria=${slug}`,
   product: (slug: string) => `/producto/${slug}`,
 } as const

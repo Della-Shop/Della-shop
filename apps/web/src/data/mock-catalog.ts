@@ -1,23 +1,37 @@
-import type { Category, ProductDetail, ShippingZone, StoreSettings } from '@della/contracts'
+import type { AdminCategory, ProductDetail, ShippingZone, StoreSettings } from '@della/contracts'
 
 // Datos de prueba mientras no existe la API. Productos, precios, tonos y textos son de ejemplo.
 // El orden del arreglo es el de llegada: el primero es el más reciente.
 
-export const mockCategories: Category[] = [
+export const mockCategories: AdminCategory[] = [
   {
     id: 'cat-maquillaje',
     name: 'Maquillaje',
     slug: 'maquillaje',
     imageUrl: '/ilustraciones/brocha.svg',
+    isVisible: true,
   },
   {
     id: 'cat-accesorios',
     name: 'Accesorios',
     slug: 'accesorios',
     imageUrl: '/ilustraciones/mono.svg',
+    isVisible: true,
   },
-  { id: 'cat-bolsos', name: 'Bolsos', slug: 'bolsos', imageUrl: '/ilustraciones/bolso.svg' },
-  { id: 'cat-truly', name: 'Truly', slug: 'truly', imageUrl: '/ilustraciones/aceite.svg' },
+  {
+    id: 'cat-bolsos',
+    name: 'Bolsos',
+    slug: 'bolsos',
+    imageUrl: '/ilustraciones/bolso.svg',
+    isVisible: true,
+  },
+  {
+    id: 'cat-truly',
+    name: 'Truly',
+    slug: 'truly',
+    imageUrl: '/ilustraciones/aceite.svg',
+    isVisible: true,
+  },
 ]
 
 const makeup = { name: 'Maquillaje', slug: 'maquillaje' }

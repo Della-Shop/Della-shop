@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { ButtonLink } from '@/components/ui/button-link'
 import { PlusIcon } from '@/components/ui/icons'
 import { AdminProductList } from '@/features/admin/products/admin-product-list'
-import { SaveNotice } from '@/features/admin/products/save-notice'
+import { ProductNotice } from '@/features/admin/products/product-notice'
 import { getAdminProducts } from '@/lib/admin-catalog'
 import { routes } from '@/lib/routes'
 
@@ -23,7 +23,7 @@ const AdminProductsPage = async () => {
           </span>
         </ButtonLink>
       </div>
-      <SaveNotice />
+      <ProductNotice />
       <AdminProductList products={products} />
     </div>
   )
