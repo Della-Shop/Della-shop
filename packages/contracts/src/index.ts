@@ -114,6 +114,44 @@ export type CreateOrderResponse = {
   whatsappUrl: string
 }
 
+export type OrderStatus = 'PENDING' | 'CONFIRMED' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED'
+
+/** Nombre, tono y precio son una copia del momento: cambiar el producto no altera el pedido. */
+export type OrderItem = {
+  id: string
+  productName: string
+  variantName: string | null
+  unitPrice: Cop
+  quantity: number
+}
+
+export type OrderDetail = {
+  id: string
+  /** Como `DS-0001`. */
+  number: string
+  /** Fecha ISO. */
+  createdAt: string
+  customerName: string
+  city: string
+  zoneName: string
+  paymentMethod: PaymentMethod
+  status: OrderStatus
+  /** Fecha ISO del pago. Es null si no se ha pagado. */
+  paidAt: string | null
+  items: OrderItem[]
+  subtotal: Cop
+  shippingPrice: Cop
+  total: Cop
+}
+
+export type OrderSummary = Omit<OrderDetail, 'items' | 'subtotal' | 'shippingPrice'>
+
+/** Cuerpo de `PATCH /admin/orders/:id`. El pago es una marca aparte del estado. */
+export type UpdateOrderRequest = {
+  status?: OrderStatus
+  isPaid?: boolean
+}
+
 /** Cuerpo de `POST /admin/products` y `PATCH /admin/products/:id`. El slug lo pone el servidor. */
 export type SaveProductRequest = {
   name: string

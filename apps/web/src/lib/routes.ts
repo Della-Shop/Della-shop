@@ -13,6 +13,8 @@ export const routes = {
   adminProducts: '/admin/productos',
   adminNewProduct: '/admin/productos/nuevo',
   adminProduct: (id: string) => `/admin/productos/${id}`,
+  adminOrders: '/admin/pedidos',
+  adminOrder: (id: string) => `/admin/pedidos/${id}`,
   category: (slug: string) => `/catalogo?categoria=${slug}`,
   product: (slug: string) => `/producto/${slug}`,
 } as const
